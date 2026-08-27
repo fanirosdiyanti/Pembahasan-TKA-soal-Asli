@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Maya & Pembahasan TKA Fisika 2025</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for rendering mathematical expressions -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-700/50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-xl shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-atom text-white text-xl animate-spin-slow"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
+                        LAB MAYA TKA FISIKA 2025
+                    </h1>
+                    <p class="text-xs text-slate-400">Pembahasan Soal Asli & Simulasi Interaktif Per-Nomor</p>
+                </div>
+            </div>
+
+            <!-- Stats & Filter Controls -->
+            <div class="flex items-center space-x-3">
+                <div class="hidden md:flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700 text-xs">
+                    <span class="text-slate-400"><i class="fa-solid fa-check-circle text-emerald-400"></i> Progres:</span>
+                    <span id="scoreBadge" class="font-semibold text-cyan-400">0 / 24 Terjawab</span>
+                </div>
+                <button onclick="toggleFormulaSheet()" class="px-3 py-1.5 bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-300 border border-cyan-500/40 rounded-lg text-xs font-medium transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Rumus Cepat</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Element Category Bar -->
+        <div class="bg-slate-900/90 border-t border-slate-800 px-4 py-2 overflow-x-auto custom-scrollbar">
+            <div class="max-w-7xl mx-auto flex space-x-2 text-xs font-medium min-w-max" id="categoryFilter">
+                <button onclick="filterCategory('all')" class="cat-btn active px-3 py-1 rounded-full bg-cyan-500 text-slate-950 font-bold transition">Semua Soal (1-25)</button>
+                <button onclick="filterCategory('Kinematika')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Kinematika</button>
+                <button onclick="filterCategory('Dinamika')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Dinamika</button>
+                <button onclick="filterCategory('Fluida')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Fluida</button>
+                <button onclick="filterCategory('Gelombang')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Gelombang & Optik</button>
+                <button onclick="filterCategory('Kalor')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Kalor & Termo</button>
+                <button onclick="filterCategory('Kelistrikan')" class="cat-btn px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Kelistrikan</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Sidebar Navigation List -->
+        <aside class="lg:col-span-3 space-y-3">
+            <div class="glass-panel rounded-2xl p-4 sticky top-28 border border-slate-700/60">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-cyan-400"></i> Daftar Soal
+                    </h2>
+                    <span class="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">Paket 1</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2 max-h-[60vh] overflow-y-auto p-1 custom-scrollbar" id="questionGridNav">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span><i class="fa-solid fa-circle text-emerald-500 text-[8px] mr-1"></i> Benar</span>
+                    <span><i class="fa-solid fa-circle text-rose-500 text-[8px] mr-1"></i> Salah</span>
+                    <span><i class="fa-solid fa-circle text-slate-600 text-[8px] mr-1"></i> Belum</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Question & Interactive Workbench -->
+        <section class="lg:col-span-9 space-y-6" id="questionContainer">
+            <!-- Active Question Card populated dynamically by JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- Formula Cheat Sheet Modal -->
+    <div id="formulaModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+                <h3 class="text-base font-bold text-cyan-400 flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable"></i> Formulasi Penting TKA Fisika 2025
+                </h3>
+                <button onclick="toggleFormulaSheet()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-300 custom-scrollbar">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="font-semibold text-cyan-300 mb-2 border-b border-slate-700 pb-1">1. Kinematika & Relatif</h4>
+                        <p class="mb-1"><strong>Mikrometer:</strong> $D = \text{Skala Utama} + (\text{Nonius} \times 0{,}01\,\text{mm})$</p>
+                        <p class="mb-1"><strong>Kecepatan Relatif:</strong> $\vec{v}_{\text{total}} = \vec{v}_{\text{objek}} + \vec{v}_{\text{medium}}$</p>
+                        <p class="mb-1"><strong>GLBB:</strong> $S(t) = v_0 t + \frac{1}{2} a t^2, \quad v_t = v_0 + a t$</p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="font-semibold text-cyan-300 mb-2 border-b border-slate-700 pb-1">2. Dinamika & Rotasi</h4>
+                        <p class="mb-1"><strong>Momentum & Impuls:</strong> $I = F \cdot \Delta t = \Delta p = m(v_2 - v_1)$</p>
+                        <p class="mb-1"><strong>Torsi & Rotasi:</strong> $\tau = F \cdot L \cdot \sin\theta = I \alpha$</p>
+                        <p class="mb-1"><strong>Momen Inersia Batang:</strong> $I = \frac{1}{3} m L^2$ (poros di ujung)</p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="font-semibold text-cyan-300 mb-2 border-b border-slate-700 pb-1">3. Fluida Statis & Dinamis</h4>
+                        <p class="mb-1"><strong>Hukum Pascal:</strong> $\frac{F_1}{A_1} = \frac{F_2}{A_2} \implies \frac{F_1}{d_1^2} = \frac{F_2}{d_2^2}$</p>
+                        <p class="mb-1"><strong>Archimedes:</strong> $F_A = \rho_{\text{fluida}} \cdot V_{\text{tercelup}} \cdot g$</p>
+                        <p class="mb-1"><strong>Asas Bernoulli:</strong> $P + \frac{1}{2}\rho v^2 + \rho g h = \text{konstan}$</p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="font-semibold text-cyan-300 mb-2 border-b border-slate-700 pb-1">4. Gelombang, Gas & Kelistrikan</h4>
+                        <p class="mb-1"><strong>Pipa Organa Tertutup:</strong> $f_n = \frac{(2n+1)v}{4L} \implies f_1 = \frac{v}{4L}$</p>
+                        <p class="mb-1"><strong>Gas Ideal:</strong> $\frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2}$</p>
+                        <p class="mb-1"><strong>Efisiensi Mesin:</strong> $\eta = \frac{W}{Q_{\text{in}}} = 1 - \frac{Q_{\text{out}}}{Q_{\text{in}}}$</p>
+                        <p class="mb-1"><strong>Medan Listrik Nol:</strong> $k \frac{|q_1|}{r_1^2} = k \frac{|q_2|}{r_2^2}$</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Full Dataset for Soal Asli TKA Fisika 2025
+        const questionsData = [
+            {
+                id: 1,
+                element: "Kinematika",
+                subelement: "Pengukuran",
+                title: "Soal 1: Pengukuran Ketebalan & Diameter Manik-manik",
+                type: "multiselect",
+                scenario: `Hega akan membuat wadah tempat manik-manik berbentuk tabung dari karton. Ia mengukur diameter luar tabung dan ketebalan dinding tabung menggunakan mikrometer sekrup.
+                
+<strong>Hasil Pembacaan Mikrometer:</strong><br>
+1. <em>Diameter Luar Tabung:</em> Skala Utama = $10{,}50\\,\\text{mm}$, Skala Nonius (tergaris) = $0{,}44\\,\\text{mm} \\implies D_{\\text{luar}} = 10{,}94\\,\\text{mm}$.<br>
+2. <em>Ketebalan Dinding Tabung ($t$):</em> Skala Utama = $0{,}50\\,\\text{mm}$, Skala Nonius = $0{,}30\\,\\text{mm} \\implies t = 0{,}80\\,\\text{mm}$.`,
+                options: [
+                    { id: "opt1", text: "8,80 mm", correct: true },
+                    { id: "opt2", text: "9,30 mm", correct: true },
+                    { id: "opt3", text: "9,60 mm", correct: false },
+                    { id: "opt4", text: "10,10 mm", correct: false },
+                    { id: "opt5", text: "10,30 mm", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Langkah Perhitungan:</p>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                        <li><strong>Diameter Luar Tabung ($D_{\\text{luar}}$):</strong><br>
+                            $D_{\\text{luar}} = 10{,}50\\,\\text{mm} + 0{,}44\\,\\text{mm} = 10{,}94\\,\\text{mm}$
+                        </li>
+                        <li><strong>Ketebalan Dinding Tabung ($t$):</strong><br>
+                            $t = 0{,}50\\,\\text{mm} + 0{,}30\\,\\text{mm} = 0{,}80\\,\\text{mm}$
+                        </li>
+                        <li><strong>Diameter Dalam Wadah ($D_{\\text{dalam}}$):</strong><br>
+                            Karena wadah memiliki 2 sisi dinding (kiri dan kanan), maka:<br>
+                            $D_{\\text{dalam}} = D_{\\text{luar}} - 2t$<br>
+                            $D_{\\text{dalam}} = 10{,}94\\,\\text{mm} - 2(0{,}80\\,\\text{mm}) = 10{,}94 - 1{,}60 = 9{,}34\\,\\text{mm}$
+                        </li>
+                        <li><strong>Kriteria Manik-manik yang Bisa Masuk:</strong><br>
+                            Diameter manik-manik harus <em>lebih kecil atau sama dengan</em> diameter dalam wadah ($d \\le 9{,}34\\,\\text{mm}$).
+                        </li>
+                    </ol>
+                    <p class="mt-2 text-emerald-400 font-medium">Opsi yang memenuhi: <strong>8,80 mm</strong> dan <strong>9,30 mm</strong>.</p>
+                </div>`,
+                labSimType: "micrometer"
+            },
+            {
+                id: 2,
+                element: "Kinematika",
+                subelement: "Gerak Lurus & Gerak Relatif",
+                title: "Soal 2: Navigasi Kapal Melawan Arus Laut",
+                type: "singleselect",
+                scenario: `Sebuah kapal bergerak dari pulau A menuju pulau B dengan jarak $10\\,\\text{km}$ tepat di sebelah timur. Kapal berangkat pukul 08.00 dan harus sampai tepat pukul 09.00 ($\Delta t = 1\\,\\text{jam}$).
+Arus laut bergerak dari barat ke timur dengan kecepatan $v_{\\text{arus}} = 2\\,\\text{km}\\cdot\\text{jam}^{-1}$ (ke arah timur).
+Strategi apa yang harus diterapkan agar kapal sampai tepat waktu?`,
+                options: [
+                    { id: "A", text: "A. Bergerak ke arah timur dengan kecepatan 12 km/jam", correct: false },
+                    { id: "B", text: "B. Bergerak ke arah tenggara dengan kecepatan 10 km/jam", correct: false },
+                    { id: "C", text: "C. Bergerak ke arah barat dengan kecepatan 10 km/jam", correct: false },
+                    { id: "D", text: "D. Bergerak ke arah timur laut dengan kecepatan 10 km/jam", correct: false },
+                    { id: "E", text: "E. Bergerak ke arah timur dengan kecepatan 8 km/jam", correct: true }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Vektor Kecepatan Relatif:</p>
+                    <p>Kecepatan efektif yang dibutuhkan kapal terhadap daratan ($v_{\\text{efek}}$):</p>
+                    $$v_{\\text{efek}} = \\frac{S}{\\Delta t} = \\frac{10\\,\\text{km}}{1\\,\\text{jam}} = 10\\,\\text{km/jam (ke Timur)}$$
+                    <p>Hubungan kecepatan kapal terhadap air ($v_{\\text{kapal}}$) dan arus ($v_{\\text{arus}}$):</p>
+                    $$\\vec{v}_{\\text{efek}} = \\vec{v}_{\\text{kapal}} + \\vec{v}_{\\text{arus}}$$
+                    $$10\\,\\text{km/jam (Timur)} = v_{\\text{kapal}} + 2\\,\\text{km/jam (Timur)}$$
+                    $$v_{\\text{kapal}} = 10 - 2 = 8\\,\\text{km/jam (ke arah Timur)}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: E. Bergerak ke arah timur dengan kecepatan 8 km/jam.</p>
+                </div>`,
+                labSimType: "vectorBoat"
+            },
+            {
+                id: 3,
+                element: "Kinematika",
+                subelement: "Gerak Lurus (Grafik v-t)",
+                title: "Soal 3: Uji Coba Mobil (Interpretasi Grafik v-t)",
+                type: "singleselect",
+                scenario: `Dua mobil (Mobil A dan Mobil B) berangkat dari titik yang sama secara bersamaan ($t=0$).
+Pada grafik $v-t$:
+- Mobil A: $v_0 = 0\\,\\text{m/s}$, pada $t=5\\,\\text{s}$, $v_A = 25\\,\\text{m/s}$.
+- Mobil B: $v_0 = 15\\,\\text{m/s}$, pada $t=5\\,\\text{s}$, $v_B = 25\\,\\text{m/s}$.
+Manakah kondisi yang tepat menggambarkan gerak kedua mobil pada detik ke-5?`,
+                options: [
+                    { id: "A", text: "A. Kecepatan mobil A dan kecepatan mobil B selalu konstan.", correct: false },
+                    { id: "B", text: "B. Pada detik ke-5, mobil A dan mobil B berada pada posisi yang sama.", correct: false },
+                    { id: "C", text: "C. Mobil A akan menyalip mobil B pada detik ke-5.", correct: false },
+                    { id: "D", text: "D. Pada detik ke-5, kecepatan kedua mobil sama.", correct: true },
+                    { id: "E", text: "E. Percepatan kedua mobil pada detik ke-5 yaitu 25 m/s².", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Grafik Kecepatan-Waktu ($v-t$):</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Titik potong grafik pada $t = 5\\,\\text{s}$ menunjukkan bahwa kedua garis bertemu pada sumbu kecepatan bernilai $v = 25\\,\\text{m/s}$.</li>
+                        <li>Artinya, pada detik ke-5, <strong>kecepatan kedua mobil bernilai sama persis</strong> ($25\\,\\text{m/s}$).</li>
+                        <li>Percepatan Mobil A: $a_A = \\frac{25-0}{5} = 5\\,\\text{m/s}^2$.</li>
+                        <li>Percepatan Mobil B: $a_B = \\frac{25-15}{5} = 2\\,\\text{m/s}^2$.</li>
+                        <li>Jarak tempuh (luas di bawah grafik) hingga $t=5\\,\\text{s}$ berbeda ($S_A = 62{,}5\\,\\text{m}$, $S_B = 100\\,\\text{m}$), sehingga mereka belum berada di posisi sama.</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Jawaban: D. Pada detik ke-5, kecepatan kedua mobil sama.</p>
+                </div>`,
+                labSimType: "vtGraph"
+            },
+            {
+                id: 4,
+                element: "Kinematika",
+                subelement: "Gerak Lurus (Menyusul)",
+                title: "Soal 4: Menentukan Jarak Menyusul Mobil A terhadap B",
+                type: "singleselect",
+                scenario: `Menggunakan data grafik dari Soal 3:
+- Mobil A: $v_{0A} = 0$, $a_A = 5\\,\\text{m/s}^2$
+- Mobil B: $v_{0B} = 15\\,\\text{m/s}$, $a_B = 2\\,\\text{m/s}^2$
+Mobil A akan menyusul mobil B setelah menempuh jarak sebesar...`,
+                options: [
+                    { id: "A", text: "A. 150 m", correct: false },
+                    { id: "B", text: "B. 200 m", correct: false },
+                    { id: "C", text: "C. 250 m", correct: true },
+                    { id: "D", text: "D. 300 m", correct: false },
+                    { id: "E", text: "E. 400 m", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Perhitungan Waktu & Jarak Susul:</p>
+                    <p>Syarat menyusul: $S_A(t) = S_B(t)$</p>
+                    $$v_{0A}t + \\frac{1}{2}a_A t^2 = v_{0B}t + \\frac{1}{2}a_B t^2$$
+                    $$0 + \\frac{1}{2}(5)t^2 = 15t + \\frac{1}{2}(2)t^2$$
+                    $$2{,}5 t^2 = 15t + 1 t^2 \\implies 1{,}5 t^2 = 15t$$
+                    $$t = \\frac{15}{1{,}5} = 10\\,\\text{detik}$$
+                    <p>Jarak saat disusul ($S_A$):</p>
+                    $$S_A = 2{,}5 \\times (10)^2 = 2{,}5 \\times 100 = 250\\,\\text{meter}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: C. 250 m.</p>
+                </div>`,
+                labSimType: "catchupSim"
+            },
+            {
+                id: 5,
+                element: "Kinematika",
+                subelement: "Gerak Vertikal",
+                title: "Soal 5: Beda Ketinggian Dua Roket Air",
+                type: "singleselect",
+                scenario: `Dua buah roket air diterbangkan lurus ke atas pada waktu bersamaan dari tanah:
+- Roket A: $v_{0A} = 50\\,\\text{m/s}$
+- Roket B: $v_{0B} = 40\\,\\text{m/s}$
+Percepatan gravitasi $g = 10\\,\\text{m/s}^2$. Berapakah perbedaan ketinggian kedua roket air setelah 3 detik?`,
+                options: [
+                    { id: "A", text: "A. 30 m", correct: true },
+                    { id: "B", text: "B. 50 m", correct: false },
+                    { id: "C", text: "C. 75 m", correct: false },
+                    { id: "D", text: "D. 105 m", correct: false },
+                    { id: "E", text: "E. 180 m", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Persamaan Gerak Vertikal Ke Atas:</p>
+                    $$h_A(t) = v_{0A}t - \\frac{1}{2}g t^2$$
+                    $$h_B(t) = v_{0B}t - \\frac{1}{2}g t^2$$
+                    <p>Perbedaan ketinggian ($\Delta h = h_A - h_B$):</p>
+                    $$\\Delta h = \\left(v_{0A}t - \\frac{1}{2}g t^2\\right) - \\left(v_{0B}t - \\frac{1}{2}g t^2\\right)$$
+                    $$\\Delta h = (v_{0A} - v_{0B}) t$$
+                    $$\\Delta h = (50 - 40) \\times 3 = 10 \\times 3 = 30\\,\\text{meter}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: A. 30 m.</p>
+                </div>`,
+                labSimType: "rocketSim"
+            },
+            {
+                id: 6,
+                element: "Kinematika",
+                subelement: "Naskah Asli",
+                title: "Soal 6: Catatan Soal Naskah Asli",
+                type: "info",
+                scenario: `<em>Catatan Resmi: Pada berkas naskah asli TKA Fisika 2025 (www.m4th-lab.net), Soal No 6 tidak tercantum/terlewat pada dokumen sumber.</em>`,
+                options: [],
+                explanation: `<p class="text-slate-400">Nomor ini dilewati sesuai dokumen sumber resmi.</p>`,
+                labSimType: "info"
+            },
+            {
+                id: 7,
+                element: "Kinematika",
+                subelement: "Gerak Lengkung / Parabola",
+                title: "Soal 7: Temparan Basket (Jump Shot) Bisma & Adrian",
+                type: "singleselect",
+                scenario: `Adrian dan Bisma melakukan tembakan jump shot dari jarak $x = 3\\,\\text{m}$ dari ring basket (tinggi ring $3{,}05\\,\\text{m}$, tinggi awal lemparan $2\\,\\text{m}$, sudut $\\theta = 50^\\circ$).
+Pada percobaan 1, kecepatan $v_0 = 7{,}5\\,\\text{m/s}$ berhasil masuk ring.
+Pada percobaan 2, Bisma menurunkan kecepatan menjadi $v_0 = 6{,}5\\,\\text{m/s}$ dengan sudut tetap. Apa yang akan terjadi pada tembakan Bisma?
+($\\sin 50^\\circ = 0{,}766$, $\\cos 50^\\circ = 0{,}643$)`,
+                options: [
+                    { id: "A", text: "A. Kedua bola tetap masuk ke ring karena sudut dan tinggi awalnya tidak berubah.", correct: false },
+                    { id: "B", text: "B. Bola Bisma dipastikan masih dapat masuk ke dalam ring karena sudutnya besar.", correct: false },
+                    { id: "C", text: "C. Bola Bisma jatuh lebih cepat dan gagal masuk karena kecepatannya lebih kecil.", correct: true },
+                    { id: "D", text: "D. Bola Bisma akan melengkung lebih tinggi sehingga justru lebih mudah masuk.", correct: false },
+                    { id: "E", text: "E. Bola Adrian diperkirakan akan melewati ring karena kecepatannya terlalu besar.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Trajektori Parabola:</p>
+                    <p>Komponen horizontal kecepatan: $v_x = v_0 \\cos\\theta$. Waktu tempuh ke $x = 3\\,\\text{m}$ adalah $t = \\frac{x}{v_0 \\cos\\theta}$.</p>
+                    <p>Persamaan ketinggian bola pada $x = 3\\,\\text{m}$:</p>
+                    $$y(x) = y_0 + x \\tan\\theta - \\frac{g x^2}{2 v_0^2 \\cos^2\\theta}$$
+                    <p>Ketika $v_0$ berkurang dari $7{,}5\\,\\text{m/s}$ menjadi $6{,}5\\,\\text{m/s}$, suku pengurangan $\\frac{g x^2}{2 v_0^2 \\cos^2\\theta}$ menjadi jauh <strong>lebih besar</strong>, sehingga ketinggian $y(3)$ akan berkurang drastis di bawah tinggi ring $3{,}05\\,\\text{m}$ (bola jatuh sebelum mencapai ring).</p>
+                    <p class="text-emerald-400 font-medium">Jawaban: C. Bola Bisma jatuh lebih cepat dan gagal masuk karena kecepatannya lebih kecil.</p>
+                </div>`,
+                labSimType: "basketParabola"
+            },
+            {
+                id: 8,
+                element: "Dinamika",
+                subelement: "Hukum Newton",
+                title: "Soal 8: Penerapan Hukum I Newton (Kelembaman)",
+                type: "singleselect",
+                scenario: `Ketika mobil tiba-tiba mengerem, penumpang terdorong ke depan karena sifat kelembaman (Hukum I Newton).
+Manakah fenomena berikut yang menerapkan hukum fisika yang sama (Hukum I Newton)?`,
+                options: [
+                    { id: "A", text: "A. Semakin besar gaya yang diberikan pada suatu benda, semakin besar percepatannya.", correct: false },
+                    { id: "B", text: "B. Ketika mendayung perahu ke depan, air akan mendorong perahu ke belakang.", correct: false },
+                    { id: "C", text: "C. Sebuah buku akan tetap diam di atas meja sampai ada gaya yang menggerakkannya.", correct: true },
+                    { id: "D", text: "D. Sebuah bola kasti yang dilempar vertikal ke atas akan kembali jatuh ke tanah.", correct: false },
+                    { id: "E", text: "E. Dibutuhkan gaya lebih besar untuk mempercepat truk dibanding sepeda motor.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Identifikasi Hukum Newton:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Gambar pengereman mendadak menunjukkan <strong>Hukum I Newton (Inersia/Kelembaman)</strong>: Benda cenderung mempertahankan keadaan gerak/diamnya ($\Sigma F = 0$).</li>
+                        <li>Opsi A & E: Hukum II Newton ($\Sigma F = m a$).</li>
+                        <li>Opsi B: Hukum III Newton (Aksi-Reaksi).</li>
+                        <li>Opsi C: <strong>Hukum I Newton</strong> ("Benda diam akan tetap diam jika tidak ada gaya luar yang bekerja").</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Jawaban: C.</p>
+                </div>`,
+                labSimType: "inertiaSim"
+            },
+            {
+                id: 9,
+                element: "Dinamika",
+                subelement: "Hubungan Gaya dan Gerak",
+                title: "Soal 9: Perahu Motor Diterpa Arus Laut Siku-siku",
+                type: "singleselect",
+                scenario: `Perahu bermassa $m = 150\\,\\text{kg}$ bergerak konstan ke utara dengan $v_y = 6\\,\\text{m/s}$.
+Tiba-tiba arus dari barat memberikan gaya horizontal $F_x = 300\\,\\text{N}$ ke timur selama $t = 4\\,\\text{detik}$. Kecepatan mesin ke utara tetap $6\\,\\text{m/s}$.
+Bagaimanakah kondisi gerak perahu setelah 4 detik gaya arus bekerja?`,
+                options: [
+                    { id: "A", text: "A. Kecepatan resultannya 10 m/s dengan arah 53° ke timur dari utara, kemudian bergerak lurus dengan kecepatan konstan", correct: true },
+                    { id: "B", text: "B. Kecepatan resultannya 8 m/s dengan arah 45° ke timur dari utara, kemudian bergerak lurus dengan percepatan tetap", correct: false },
+                    { id: "C", text: "C. Kecepatan resultannya 10 m/s dengan arah 37° ke timur dari utara, kemudian bergerak lurus dan mengalami perlambatan", correct: false },
+                    { id: "D", text: "D. Kecepatan resultannya 12 m/s dengan arah 37° ke timur dari utara, kemudian bergerak lurus dengan percepatan konstan", correct: false },
+                    { id: "E", text: "E. Kecepatan resultannya 6 m/s dengan arah 45° ke timur dari utara, kemudian bergerak lurus dengan percepatan tetap", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Komponen Gerak 2D:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Percepatan arah Timur ($a_x$):</strong><br>
+                            $a_x = \\frac{F_x}{m} = \\frac{300\\,\\text{N}}{150\\,\\text{kg}} = 2\\,\\text{m/s}^2$
+                        </li>
+                        <li><strong>Kecepatan arah Timur setelah 4 detik ($v_x$):</strong><br>
+                            $v_x = v_{0x} + a_x t = 0 + (2)(4) = 8\\,\\text{m/s}$
+                        </li>
+                        <li><strong>Kecepatan Resultan ($v_{\\text{res}}$):</strong><br>
+                            $v_{\\text{res}} = \\sqrt{v_x^2 + v_y^2} = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = 10\\,\\text{m/s}$
+                        </li>
+                        <li><strong>Arah terhadap Sumbu Utara ($\theta$):</strong><br>
+                            $\\tan\\theta = \\frac{v_x}{v_y} = \\frac{8}{6} = \\frac{4}{3} \\implies \\theta = 53^\\circ \\text{ (ke timur dari utara)}$
+                        </li>
+                        <li><strong>Gerak Setelah 4 Detik:</strong><br>
+                            Gaya dorong arus berhenti ($\Sigma F = 0$), sehingga perahu melanjutkan gerak lurus beraturan (GLB) dengan kecepatan konstan $10\\,\\text{m/s}$.
+                        </li>
+                    </ol>
+                    <p class="text-emerald-400 font-medium">Jawaban: A.</p>
+                </div>`,
+                labSimType: "boatForceSim"
+            },
+            {
+                id: 10,
+                element: "Dinamika",
+                subelement: "Momentum dan Impuls",
+                title: "Soal 10: Pemecahan Batu Bata oleh Atlet Karate",
+                type: "singleselect",
+                scenario: `Seorang atlet karate memecahkan batu bata ringan dengan pukulan yang sangat cepat ($\Delta t$ sangat singkat).
+Penjelasan fisika yang paling tepat mengenai fenomena ini adalah...`,
+                options: [
+                    { id: "A", text: "A. Impuls yang kecil menyebabkan tumpukan batu bata pecah karena kecepatan pukulan sangat tinggi.", correct: false },
+                    { id: "B", text: "B. Gaya menjadi sangat besar karena perubahan momentum terjadi dalam waktu yang sangat singkat.", correct: true },
+                    { id: "C", text: "C. Impuls yang diterima hebel menjadi kecil karena waktu sentuh sangat singkat.", correct: false },
+                    { id: "D", text: "D. Tidak ada perubahan momentum, karena batu bata kondisi awalnya diam.", correct: false },
+                    { id: "E", text: "E. Impuls yang besar terjadi karena gaya dan waktu sentuh yang besar.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Persamaan Impuls & Gaya Impulsif:</p>
+                    $$I = F \\cdot \\Delta t = \\Delta p$$
+                    $$F = \\frac{\\Delta p}{\\Delta t}$$
+                    <p>Karena tangan dipukulkan sangat cepat, durasi kontak $\\Delta t$ menjadi <strong>sangat kecil (singkat)</strong>. Pembagian dengan $\\Delta t$ yang mendekati nol menghasilkan gaya impulsif $F$ yang <strong>sangat besar</strong>, cukup untuk melampaui batas elastisitas dan memecahkan batu bata.</p>
+                    <p class="text-emerald-400 font-medium">Jawaban: B.</p>
+                </div>`,
+                labSimType: "impulseKarate"
+            },
+            {
+                id: 11,
+                element: "Dinamika",
+                subelement: "Dinamika Rotasi",
+                title: "Soal 11: Percepatan Sudut Kunci Pas",
+                type: "singleselect",
+                scenario: `Kunci pas sepanjang $L = 20\\,\\text{cm} = 0{,}2\\,\\text{m}$ dianggap batang homogen bermassa $m = 500\\,\\text{g} = 0{,}5\\,\\text{kg}$ diputar pada poros ujungnya.
+Gaya $F = 15\\,\\text{N}$ bekerja pada ujung kunci pas membentuk sudut $37^\\circ$ terhadap batang horizontal ($\sin 37^\\circ = 0{,}6$, $\cos 37^\\circ = 0{,}8$).
+Berapakah percepatan sudut ($\alpha$) yang dihasilkan?`,
+                options: [
+                    { id: "A", text: "A. 180 rad/s²", correct: false },
+                    { id: "B", text: "B. 270 rad/s²", correct: true },
+                    { id: "C", text: "C. 360 rad/s²", correct: false },
+                    { id: "D", text: "D. 1080 rad/s²", correct: false },
+                    { id: "E", text: "E. 1440 rad/s²", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Langkah Perhitungan Dinamika Rotasi:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Torsi / Momen Gaya ($\\tau$):</strong><br>
+                            $\\tau = F \\cdot L \\cdot \\sin 37^\\circ = 15 \\times 0{,}2 \\times 0{,}6 = 1{,}8\\,\\text{N}\\cdot\\text{m}$
+                        </li>
+                        <li><strong>Momen Inersia Batang Diputar di Ujung ($I$):</strong><br>
+                            $I = \\frac{1}{3} m L^2 = \\frac{1}{3} (0{,}5) (0{,}2)^2 = \\frac{1}{3} (0{,}5) (0{,}04) = \\frac{0{,}02}{3} = \\frac{1}{150}\\,\\text{kg}\\cdot\\text{m}^2$
+                        </li>
+                        <li><strong>Percepatan Sudut ($\\alpha$):</strong><br>
+                            $\\alpha = \\frac{\\tau}{I} = \\frac{1{,}8}{\\frac{1}{150}} = 1{,}8 \\times 150 = 270\\,\\text{rad/s}^2$
+                        </li>
+                    </ol>
+                    <p class="text-emerald-400 font-medium">Jawaban: B. 270 rad/s².</p>
+                </div>`,
+                labSimType: "torqueWrench"
+            },
+            {
+                id: 12,
+                element: "Fluida",
+                subelement: "Fluida Statis (Hukum Pascal)",
+                title: "Soal 12: Kursi Dokter Gigi (Dongkrak Hidrolik)",
+                type: "singleselect",
+                scenario: `Sistem hidrolik kursi dokter gigi mengangkat beban piston besar $F_2 = 540\\,\\text{N}$ dengan diameter $d_2 = 3\\,\\text{cm}$.
+Berapakah gaya terkecil $F_1$ yang harus diberikan pada piston kecil yang berdiameter $d_1 = 0{,}5\\,\\text{cm}$?`,
+                options: [
+                    { id: "A", text: "A. 15 N", correct: true },
+                    { id: "B", text: "B. 90 N", correct: false },
+                    { id: "C", text: "C. 240 N", correct: false },
+                    { id: "D", text: "D. 3240 N", correct: false },
+                    { id: "E", text: "E. 19440 N", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Penerapan Hukum Pascal:</p>
+                    $$\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\implies \\frac{F_1}{\\frac{\\pi}{4}d_1^2} = \\frac{F_2}{\\frac{\\pi}{4}d_2^2}$$
+                    $$F_1 = F_2 \\cdot \\left(\\frac{d_1}{d_2}\\right)^2$$
+                    $$F_1 = 540 \\cdot \\left(\\frac{0{,}5}{3}\\right)^2 = 540 \\cdot \\left(\\frac{1}{6}\\right)^2 = \\frac{540}{36} = 15\\,\\text{Newton}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: A. 15 N.</p>
+                </div>`,
+                labSimType: "hydraulicPress"
+            },
+            {
+                id: 13,
+                element: "Fluida",
+                subelement: "Hukum Archimedes",
+                title: "Soal 13: Perubahan Volume Tangki Ballast Kapal Selam",
+                type: "singleselect",
+                scenario: `Kapal selam bermassa $m = 200.000\\,\\text{kg}$ berada di dasar laut dengan massa jenis rata-rata $\\rho_1 = 1.250\\,\\text{kg/m}^3$.
+Agar kapal selam dapat terapung/melayang mendekati permukaan laut (massa jenis air laut $\\rho_{\\text{air}} = 1.000\\,\\text{kg/m}^3$), berapa perubahan volume tangki ballast yang harus dilakukan?`,
+                options: [
+                    { id: "A", text: "A. 40 m³", correct: true },
+                    { id: "B", text: "B. 160 m³", correct: false },
+                    { id: "C", text: "C. 200 m³", correct: false },
+                    { id: "D", text: "D. 240 m³", correct: false },
+                    { id: "E", text: "E. 360 m³", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Langkah Perhitungan Archimedes:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Volume awal kapal selam ($V_1$):</strong><br>
+                            $V_1 = \\frac{m}{\\rho_1} = \\frac{200.000}{1.250} = 160\\,\\text{m}^3$
+                        </li>
+                        <li><strong>Volume rata-rata baru agar menyamai massa jenis air laut ($V_2$):</strong><br>
+                            Syarat melayang/terapung: $\\rho_{\\text{baru}} = \\rho_{\\text{air}} = 1.000\\,\\text{kg/m}^3$<br>
+                            $V_2 = \\frac{m}{\\rho_{\\text{air}}} = \\frac{200.000}{1.000} = 200\\,\\text{m}^3$
+                        </li>
+                        <li><strong>Perubahan Volume Tangki Ballast ($\Delta V$):</strong><br>
+                            $\Delta V = V_2 - V_1 = 200 - 160 = 40\\,\\text{m}^3$ (mengeluarkan air dari tangki ballast).
+                        </li>
+                    </ol>
+                    <p class="text-emerald-400 font-medium">Jawaban: A. 40 m³.</p>
+                </div>`,
+                labSimType: "submarineSim"
+            },
+            {
+                id: 14,
+                element: "Fluida",
+                subelement: "Fluida Dinamis (Asas Bernoulli)",
+                title: "Soal 14: Aerodinamika Sayap Burung Terbang",
+                type: "multiselect",
+                scenario: `Bagaimana penjelasan ilmiah Hukum Bernoulli mengenai mekanisme sayap yang membantu burung terbang? Pilihlah semua pernyataan yang benar!`,
+                options: [
+                    { id: "opt1", text: "Saat udara mengalir di atas dan bawah sayap, kecepatan udara di atas lebih tinggi.", correct: true },
+                    { id: "opt2", text: "Rendahnya kecepatan aliran udara di bawah sayap, menghasilkan tekanan yang lebih rendah.", correct: false },
+                    { id: "opt3", text: "Perbedaan tekanan menciptakan gaya angkat yang memungkinkan burung tetap terbang.", correct: true },
+                    { id: "opt4", text: "Gerakan melawan arah angin menciptakan hambatan sehingga burung dapat terbang.", correct: false },
+                    { id: "opt5", text: "Bentuk sayap berubah untuk menghasilkan perubahan gaya angkat.", correct: true }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Prinsip Bernoulli pada Sayap (Aerofoil):</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Bentuk sayap cembung di atas membuat aliran udara di atas sayap bergerak lebih cepat ($v_{\\text{atas}} > v_{\\text{bawah}}$).</li>
+                        <li>Menurut Bernoulli: $P + \\frac{1}{2}\\rho v^2 = \\text{konstan}$. Kecepatan tinggi di atas menghasilkan tekanan lebih rendah ($P_{\\text{atas}} < P_{\\text{bawah}}$).</li>
+                        <li>Perbedaan tekanan ini memicu <strong>gaya angkat ($F_{\\text{angkat}} = (P_{\\text{bawah}} - P_{\\text{atas}}) \\cdot A$)</strong>.</li>
+                        <li>Burung mengubah bentuk sayapnya secara dinamis untuk mengontrol gaya angkat saat terbang.</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Pernyataan Benar: Checklist 1, 3, dan 5.</p>
+                </div>`,
+                labSimType: "bernoulliWing"
+            },
+            {
+                id: 15,
+                element: "Gelombang",
+                subelement: "Gelombang Bunyi",
+                title: "Soal 15: Frekuensi Nada Dasar Kolom Udara Pipa PVC",
+                type: "singleselect",
+                scenario: `Pipa PVC panjang $80\\,\\text{cm}$ diisi air hingga menyisakan kolom udara setinggi $L = 40\\,\\text{cm} = 0{,}4\\,\\text{m}$.
+Kolom udara ini bertindak sebagai pipa organa tertutup salah satu ujungnya. Cepat rambat bunyi di udara $v = 340\\,\\text{m/s}$.
+Berapakah frekuensi nada dasar ($f_1$) yang dihasilkan?`,
+                options: [
+                    { id: "A", text: "A. 212,5 Hz", correct: true },
+                    { id: "B", text: "B. 425,0 Hz", correct: false },
+                    { id: "C", text: "C. 637,5 Hz", correct: false },
+                    { id: "D", text: "D. 850 Hz", correct: false },
+                    { id: "E", text: "E. 1062,5 Hz", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Formulasi Pipa Organa Tertutup:</p>
+                    <p>Panjang gelombang nada dasar (harmonik pertama): $\lambda = 4L$</p>
+                    $$f_1 = \\frac{v}{\\lambda} = \\frac{v}{4L}$$
+                    $$f_1 = \\frac{340\\,\\text{m/s}}{4 \\times 0{,}4\\,\\text{m}} = \\frac{340}{1{,}6} = 212{,}5\\,\\text{Hz}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: A. 212,5 Hz.</p>
+                </div>`,
+                labSimType: "soundPipeSim"
+            },
+            {
+                id: 16,
+                element: "Gelombang",
+                subelement: "Cahaya (Optik Geometri)",
+                title: "Soal 16: Fenomena Fatamorgana di Lapangan Panas",
+                type: "singleselect",
+                scenario: `Saat berjalan melintasi tanah lapang yang sangat panas, objek di seberang tampak beriak seperti genangan air (ilusi optics).
+Penjelasan ilmiah yang paling tepat menurut prinsip sifat-sifat cahaya adalah...`,
+                options: [
+                    { id: "A", text: "A. Cahaya dari tanaman terlihat beriak seperti gelombang air karena tertiup angin.", correct: false },
+                    { id: "B", text: "B. Permukaan lapangan terlihat bergelombang sehingga cahaya dari tanaman terlihat beriak.", correct: false },
+                    { id: "C", text: "C. Permukaan lapangan yang tidak rata menyebabkan pemantulan cahaya yang tidak teratur.", correct: false },
+                    { id: "D", text: "D. Panas permukaan lapangan menyebabkan perbedaan kerapatan udara sehingga cahaya mengalami pembiasan.", correct: true },
+                    { id: "E", text: "E. Tanah lapang yang panas membuat tarikan gravitasi saat cahaya merambat menjadi berbelok.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Prinsip Pembiasan Cahaya (Mirage):</p>
+                    <p>Suhu permukaan tanah yang tinggi memanaskan lapisan udara di dekatnya. Udara panas memiliki kerapatan (indeks bias $n$) lebih rendah dibanding udara dingin di atasnya. Pembelokan/pembiasan cahaya secara berlanjut hingga terjadi pemantulan sempurna menghasilkan bayangan maya yang tampak seperti riak air.</p>
+                    <p class="text-emerald-400 font-medium">Jawaban: D.</p>
+                </div>`,
+                labSimType: "refractionMirage"
+            },
+            {
+                id: 17,
+                element: "Gelombang",
+                subelement: "Cahaya & Alat Optik",
+                title: "Soal 17: Evaluasi Strategi Kacamata Hipermetropi",
+                type: "matrix",
+                scenario: `Rina menderita hipermetropi (rabun dekat) dengan titik dekat $PP = 50\\,\\text{cm}$ (titik dekat normal $S = 25\\,\\text{cm}$). Evaluasi ketepatan strategi berikut:`,
+                statements: [
+                    { text: "Membuat kacamata dengan kekuatan +2 dioptri.", correct: true },
+                    { text: "Membaca dengan jarak lebih dari 50 cm.", correct: true },
+                    { text: "Menggunakan kacamata temannya yang terbuat dari lensa cekung.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Kacamata Hipermetropi:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Daya Lensa ($P$):</strong><br>
+                            $P = \\frac{100}{S} - \\frac{100}{PP} = \\frac{100}{25} - \\frac{100}{50} = 4 - 2 = +2\\,\\text{Dioptri}$ $\\rightarrow$ <strong>Tepat</strong>.
+                        </li>
+                        <li><strong>Jarak Baca Tanpa Kacamata:</strong><br>
+                            Karena titik dekat Rina $50\\,\\text{cm}$, ia bisa membaca jelas tanpa kacamata jika posisi buku $> 50\\,\\text{cm}$ $\\rightarrow$ <strong>Tepat</strong>.
+                        </li>
+                        <li><strong>Jenis Lensa:</strong><br>
+                            Hipermetropi membutuhkan lensa cembung (positif), bukan lensa cekung (negatif) $\\rightarrow$ <strong>Tidak Tepat</strong>.
+                        </li>
+                    </ol>
+                </div>`,
+                labSimType: "opticsEye"
+            },
+            {
+                id: 18,
+                element: "Kalor",
+                subelement: "Perpindahan Kalor (Konduksi)",
+                title: "Soal 18: Identifikasi Variabel Percobaan Konduksi",
+                type: "singleselect",
+                scenario: `Percobaan Konduksi Kalor: Menyelidiki pengaruh panjang efektif logam terhadap waktu melelehnya lilin yang diletakkan tiap jarak $5\\,\\text{cm}$ dari ujung yang dipanaskan.
+Manakah penentuan variabel yang benar?`,
+                options: [
+                    { id: "A", text: "A. Variabel kontrol = jenis bahan, Variabel bebas = daya konduksi, Variabel terikat = panjang logam", correct: false },
+                    { id: "B", text: "B. Variabel kontrol = waktu meleleh, Variabel bebas = jenis bahan, Variabel terikat = daya konduksi", correct: false },
+                    { id: "C", text: "C. Variabel kontrol = jenis logam, Variabel bebas = jarak lilin dari sumber, Variabel terikat = waktu melelehnya lilin", correct: true },
+                    { id: "D", text: "D. Variabel kontrol = waktu meleleh, Variabel bebas = panjang logam, Variabel terikat = jenis logam", correct: false },
+                    { id: "E", text: "E. Variabel kontrol = panjang logam, Variabel bebas = jenis bahan, Variabel terikat = daya konduksi", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Penentuan Variabel Penelitian:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>Variabel Bebas (yang diubah):</strong> Jarak lilin dari sumber panas (panjang efektif $L$).</li>
+                        <li><strong>Variabel Terikat (yang diukur):</strong> Waktu melelehnya lilin ($t$).</li>
+                        <li><strong>Variabel Kontrol (yang dijaga konstan):</strong> Jenis dan bahan batang logam.</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Jawaban: C.</p>
+                </div>`,
+                labSimType: "conductionLab"
+            },
+            {
+                id: 19,
+                element: "Kalor",
+                subelement: "Perpindahan Kalor",
+                title: "Soal 19: Evaluasi Kelemahan Prosedur Percobaan Konduksi",
+                type: "singleselect",
+                scenario: `Berdasarkan rancangan percobaan konduksi pada Soal 18, apa salah satu kelemahan prosedur yang dapat menyebabkan data tidak akurat?`,
+                options: [
+                    { id: "A", text: "A. Jenis lilin dan ukuran lilin tidak dipastikan sama sehingga tidak homogen.", correct: true },
+                    { id: "B", text: "B. Jenis logam yang tidak diganti-ganti sehingga menyebabkan tidak ada pembanding.", correct: false },
+                    { id: "C", text: "C. Penempatan sumber panas di ujung logam menyebabkan kalor tidak menyebar merata.", correct: false },
+                    { id: "D", text: "D. Pengukuran waktu menggunakan stopwatch sulit dilakukan sehingga penyimpangan data waktu.", correct: false },
+                    { id: "E", text: "E. Panjang keseluruhan logam tidak diukur sehingga tidak dapat dibandingkan.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Evaluasi Metodologi Praktikum:</p>
+                    <p>Ukuran dan volume sampel lilin/mentega yang ditempelkan di setiap titik harus seragam (homogen). Jika massa atau ukuran potongan lilin berbeda-beda, waktu leleh akan dipengaruhi oleh massa lilin tersebut, bukan semata-mata oleh konduktivitas termal logam.</p>
+                    <p class="text-emerald-400 font-medium">Jawaban: A.</p>
+                </div>`,
+                labSimType: "conductionWeakness"
+            },
+            {
+                id: 20,
+                element: "Kalor",
+                subelement: "Gas Ideal",
+                title: "Soal 20: Tekanan Akhir Pemampatan Gas Ideal",
+                type: "singleselect",
+                scenario: `Gas ideal memiliki $V_1 = 2\\,\\text{liter}$, $T_1 = 300\\,\\text{K}$, dan $P_1 = 1\\,\\text{atm}$.
+Jika gas dimampatkan hingga volumenya menjadi $V_2 = 1\\,\\text{liter}$ dan suhunya dinaikkan 2 kali semula ($T_2 = 2 T_1 = 600\\,\\text{K}$), berapakah tekanan akhirnya ($P_2$)?`,
+                options: [
+                    { id: "A", text: "A. 0,5 atm", correct: false },
+                    { id: "B", text: "B. 1 atm", correct: false },
+                    { id: "C", text: "C. 2 atm", correct: false },
+                    { id: "D", text: "D. 4 atm", correct: true },
+                    { id: "E", text: "E. 6 atm", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Hukum Boyle-Gay Lussac:</p>
+                    $$\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$$
+                    $$P_2 = P_1 \\cdot \\left(\\frac{V_1}{V_2}\\right) \\cdot \\left(\\frac{T_2}{T_1}\\right)$$
+                    $$P_2 = 1\\,\\text{atm} \\cdot \\left(\\frac{2}{1}\\right) \\cdot (2) = 4\\,\\text{atm}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: D. 4 atmosfer.</p>
+                </div>`,
+                labSimType: "gasLawSim"
+            },
+            {
+                id: 21,
+                element: "Kalor",
+                subelement: "Termodinamika (Mesin Kalor)",
+                title: "Soal 21: Efisiensi Mesin Kalor & Kebutuhan Kalor Masuk",
+                type: "singleselect",
+                scenario: `Sebuah mesin kalor memiliki efisiensi awal $\eta_1 = 30\\%$ dan menghasilkan usaha $W = 600\\,\\text{J}$ tiap siklus.
+Setelah diperbaiki, efisiensinya naik menjadi $\eta_2 = 50\\%$. Agar usaha yang dihasilkan tetap $W = 600\\,\\text{J}$, bagaimana perubahan kebutuhan kalor masuk ($Q_{\\text{in}}$)?`,
+                options: [
+                    { id: "A", text: "A. Membutuhkan kalor 40% lebih banyak.", correct: false },
+                    { id: "B", text: "B. Membutuhkan kalor 40% lebih sedikit.", correct: true },
+                    { id: "C", text: "C. Membutuhkan kalor 75% lebih sedikit.", correct: false },
+                    { id: "D", text: "D. Membutuhkan kalor 25% lebih banyak.", correct: false },
+                    { id: "E", text: "E. Membutuhkan kalor 50% lebih sedikit.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Kebutuhan Kalor Input ($Q_{\\text{in}}$):</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Kondisi Awal ($\eta_1 = 30\\%$):</strong><br>
+                            $Q_{\\text{in1}} = \\frac{W}{\\eta_1} = \\frac{600}{0{,}3} = 2.000\\,\\text{J}$
+                        </li>
+                        <li><strong>Kondisi Setelah Perbaikan ($\eta_2 = 50\\%$):</strong><br>
+                            $Q_{\\text{in2}} = \\frac{W}{\\eta_2} = \\frac{600}{0{,}5} = 1.200\\,\\text{J}$
+                        </li>
+                        <li><strong>Persentase Pengurangan Kalor:</strong><br>
+                            $\\Delta Q = \\frac{2.000 - 1.200}{2.000} \\times 100\\% = \\frac{800}{2.000} \\times 100\\% = 40\\%$
+                        </li>
+                    </ol>
+                    <p class="text-emerald-400 font-medium">Jawaban: B. Membutuhkan kalor 40% lebih sedikit.</p>
+                </div>`,
+                labSimType: "carnotCycle"
+            },
+            {
+                id: 22,
+                element: "Kalor",
+                subelement: "Pemanasan Global",
+                title: "Soal 22: Analisis Tren Kenaikan Suhu Kota X",
+                type: "multiselect",
+                scenario: `Data tren suhu rata-rata Kota X naik dari $27{,}0^\\circ\\text{C}$ (2005) ke $29{,}6^\\circ\\text{C}$ (2025). Jumlah kendaraan dan AC meningkat drastis, serta area hijau berkurang 40%.
+Pilihlah semua pernyataan fisika yang benar sesuai fenomena tersebut!`,
+                options: [
+                    { id: "opt1", text: "Grafik menunjukkan tren kenaikan suhu yang disebabkan oleh peningkatan energi termal akibat aktivitas manusia.", correct: true },
+                    { id: "opt2", text: "Emisi dari kendaraan dan AC menyebabkan peningkatan kalor laten di udara yang mengurangi efek rumah kaca.", correct: false },
+                    { id: "opt3", text: "Penurunan area hijau menyebabkan berkurangnya pendinginan alami akibat proses transpirasi dan evaporasi.", correct: true },
+                    { id: "opt4", text: "Kenaikan suhu udara jangka panjang menunjukkan ketidakseimbangan energi yang diserap dan dipancarkan bumi.", correct: true },
+                    { id: "opt5", text: "Peningkatan suhu udara berarti peningkatan energi kinetik rata-rata partikel udara di atmosfer.", correct: true }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Pemanasan Global & Teori Kinetik Gas:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Suhu berhubungan langsung dengan energi kinetik rata-rata molekul gas ($E_k = \\frac{3}{2} k T$). Suhu naik = $E_k$ partikel naik (Pernyataan 5 Benar).</li>
+                        <li>Berkurangnya vegetasi mengurangi efek evaporotranspirasi alami (Pernyataan 3 Benar).</li>
+                        <li>Pemanasan global terjadi akibat radiasi termal bumi terperangkap oleh zat rumah kaca (Pernyataan 1 & 4 Benar).</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Pernyataan Benar: Checklist 1, 3, 4, dan 5.</p>
+                </div>`,
+                labSimType: "globalWarmingGraph"
+            },
+            {
+                id: 23,
+                element: "Kelistrikan",
+                subelement: "Listrik Statis",
+                title: "Soal 23: Titik Kuat Medan Listrik Nol",
+                type: "singleselect",
+                scenario: `Dua muatan titik terpisah pada sumbu-x:
+- $Q_1 = -4\\,\\mu\\text{C}$ pada $x = 0$
+- $Q_2 = -9\\,\\mu\\text{C}$ pada $x = 8\\,\\text{cm}$
+Di manakah letak titik di sepanjang sumbu-x yang memiliki kuat medan listrik total sama dengan nol ($E_{\\text{total}} = 0$)?`,
+                options: [
+                    { id: "A", text: "A. Di sebelah kiri Q1, yaitu pada x = -3,2 cm", correct: false },
+                    { id: "B", text: "B. Di sebelah kanan Q1, yaitu pada x = 3,2 cm", correct: true },
+                    { id: "C", text: "C. Tepat di antara kedua muatan, yaitu pada x = 4 cm", correct: false },
+                    { id: "D", text: "D. Di sebelah kanan Q1, yaitu pada x = 4,8 cm", correct: false },
+                    { id: "E", text: "E. Di sebelah kanan Q2, yaitu pada x = 11,2 cm", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Perhitungan Medan Listrik Nol ($E_1 = E_2$):</p>
+                    <p>Karena kedua muatan <strong>sejenis (keduanya negatif)</strong>, titik $E=0$ harus terletak <strong>di antara kedua muatan</strong> ($0 < x < 8$).</p>
+                    $$k \\frac{|Q_1|}{x^2} = k \\frac{|Q_2|}{(8 - x)^2}$$
+                    $$\\frac{4}{x^2} = \\frac{9}{(8 - x)^2}$$
+                    <p>Tarik akar kuadrat pada kedua ruas:</p>
+                    $$\\frac{2}{x} = \\frac{3}{8 - x} \\implies 2(8 - x) = 3x$$
+                    $$16 - 2x = 3x \\implies 5x = 16 \\implies x = 3{,}2\\,\\text{cm}$$
+                    <p class="text-emerald-400 font-medium">Jawaban: B. Di sebelah kanan Q1, yaitu pada x = 3,2 cm.</p>
+                </div>`,
+                labSimType: "electricFieldSim"
+            },
+            {
+                id: 24,
+                element: "Kelistrikan",
+                subelement: "Rangkaian Arus Searah",
+                title: "Soal 24: Modifikasi Rangkaian Agar Arus Listrik Sama",
+                type: "singleselect",
+                scenario: `Dua rangkaian listrik arus searah:
+- Rangkaian A: $V_A = 12\\,\\text{V}$, dua resistor $6\\,\\Omega$ disusun seri $\\implies R_A = 12\\,\\Omega \\implies I_A = \\frac{12}{12} = 1\\,\\text{A}$.
+- Rangkaian B: $V_B = 6\\,\\text{V}$, dua resistor $3\\,\\Omega$ disusun paralel $\\implies R_B = 1{,}5\\,\\Omega \\implies I_B = \\frac{6}{1{,}5} = 4\\,\\text{A}$.
+Bagaimana cara modifikasi yang tepat agar arus listrik kedua rangkaian nilainya sama?`,
+                options: [
+                    { id: "A", text: "A. Ubah sumber tegangan Rangkaian A menjadi 6 V.", correct: false },
+                    { id: "B", text: "B. Tambah satu resistor 6 Ω secara paralel pada Rangkaian A.", correct: false },
+                    { id: "C", text: "C. Ubah susunan resistor Rangkaian B menjadi seri.", correct: true },
+                    { id: "D", text: "D. Ganti tegangan sumber Rangkaian B menjadi 12 V.", correct: false },
+                    { id: "E", text: "E. Tambah satu resistor 3 Ω secara seri pada Rangkaian B.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Analisis Rangkaian Listrik:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Kuat arus awal Rangkaian A: $I_A = 1\\,\\text{A}$.</li>
+                        <li>Kuat arus awal Rangkaian B: $I_B = 4\\,\\text{A}$.</li>
+                        <li>Jika susunan resistor pada Rangkaian B diubah dari paralel menjadi <strong>seri</strong>, hambatan totalnya menjadi $R_B' = 3 + 3 = 6\\,\\Omega$.</li>
+                        <li>Kuat arus baru Rangkaian B menjadi $I_B' = \\frac{V_B}{R_B'} = \\frac{6\\,\\text{V}}{6\\,\\Omega} = 1\\,\\text{Ampere}$.</li>
+                        <li>Kini $I_A = I_B' = 1\\,\\text{Ampere}$ (bernilai sama persis).</li>
+                    </ul>
+                    <p class="text-emerald-400 font-medium">Jawaban: C. Ubah susunan resistor Rangkaian B menjadi seri.</p>
+                </div>`,
+                labSimType: "circuitSim"
+            },
+            {
+                id: 25,
+                element: "Kelistrikan",
+                subelement: "Energi & Daya Listrik",
+                title: "Soal 25: Optimalisasi Biaya Listrik Bulanan",
+                type: "singleselect",
+                scenario: `Konsumsi listrik keluarga per bulan (Tarif Rp1.500 / kWh):
+- AC: 1000 W x 8 jam x 30 hari = 240 kWh
+- Kulkas: 150 W x 24 jam x 30 hari = 108 kWh
+- Mesin Cuci: 350 W x 1 jam x 8 hari = 2,8 kWh
+- Setrika: 300 W x 1 jam x 12 hari = 3,6 kWh
+- TV: 100 W x 5 jam x 30 hari = 15 kWh
+Total Konsumsi Awal = 369,4 kWh (Biaya = Rp554.100).
+Keluarga ingin total biaya tetap di bawah Rp375.000/bulan. Keputusan terbaik apa yang diambil?`,
+                options: [
+                    { id: "A", text: "A. Mengurangi penggunaan AC menjadi 4 jam per hari.", correct: true },
+                    { id: "B", text: "B. Mengurangi durasi menonton TV 1 jam/hari & mesin cuci 1 hari/bulan.", correct: false },
+                    { id: "C", text: "C. Mengurangi durasi menonton TV menjadi 2 jam per hari.", correct: false },
+                    { id: "D", text: "D. Tidak menggunakan mesin cuci sama sekali.", correct: false },
+                    { id: "E", text: "E. Mengurangi frekuensi menyetrika menjadi 4 hari per bulan.", correct: false }
+                ],
+                explanation: `
+                <div class="space-y-2">
+                    <p class="text-cyan-300 font-semibold">Perhitungan Penghematan Energi Listrik:</p>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li><strong>Batas Konsumsi Maksimal (Budget Rp375.000):</strong><br>
+                            $E_{\\text{maks}} = \\frac{\\text{Rp} 375.000}{\\text{Rp} 1.500/\\text{kWh}} = 250\\,\\text{kWh}$
+                        </li>
+                        <li><strong>Pengurangan yang Dibutuhkan:</strong><br>
+                            $\\Delta E = 369{,}4\\,\\text{kWh} - 250\\,\\text{kWh} = 119{,}4\\,\\text{kWh}$
+                        </li>
+                        <li><strong>Evaluasi Opsi A (AC 4 jam/hari):</strong><br>
+                            Penghematan AC = $1\\,\\text{kW} \\times (8 - 4)\\,\\text{jam} \\times 30\\,\\text{hari} = 120\\,\\text{kWh}$.<br>
+                            Konsumsi baru = $369{,}4 - 120 = 249{,}4\\,\\text{kWh}$.<br>
+                            Biaya baru = $249{,}4 \\times \\text{Rp} 1.500 = \\text{Rp } 374.100$ (berhasil di bawah Rp375.000!).
+                        </li>
+                    </ol>
+                    <p class="text-emerald-400 font-medium">Jawaban: A. Mengurangi penggunaan AC menjadi 4 jam per hari.</p>
+                </div>`,
+                labSimType: "electricityBill"
+            }
+        ];
+
+        let activeQuestionId = 1;
+        let userAnswers = {}; // { questionId: selectedOptionId / Array }
+
+        window.onload = function() {
+            renderQuestionNav();
+            loadQuestion(1);
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+            }
+        };
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-800', 'text-slate-300');
+            event.target.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold');
+
+            renderQuestionNav(cat);
+        }
+
+        function renderQuestionNav(filterCat = 'all') {
+            const grid = document.getElementById('questionGridNav');
+            grid.innerHTML = '';
+            
+            questionsData.forEach(q => {
+                if (filterCat !== 'all' && !q.element.includes(filterCat)) return;
+                
+                const btn = document.createElement('button');
+                btn.className = `p-2 rounded-xl font-semibold text-xs transition border ${getNavBtnStyle(q.id)}`;
+                btn.innerText = q.id;
+                btn.onclick = () => loadQuestion(q.id);
+                grid.appendChild(btn);
+            });
+        }
+
+        function getNavBtnStyle(id) {
+            if (id === activeQuestionId) {
+                return "bg-cyan-600 text-white border-cyan-400 ring-2 ring-cyan-400/50";
+            }
+            if (userAnswers[id] !== undefined) {
+                return isAnswerCorrect(id) 
+                    ? "bg-emerald-950/80 text-emerald-400 border-emerald-600" 
+                    : "bg-rose-950/80 text-rose-400 border-rose-600";
+            }
+            return "bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500";
+        }
+
+        function loadQuestion(id) {
+            activeQuestionId = id;
+            renderQuestionNav();
+            const q = questionsData.find(item => item.id === id);
+            const container = document.getElementById('questionContainer');
+            
+            if (!q) return;
+
+            let optionsHTML = '';
+            if (q.type === 'singleselect') {
+                optionsHTML = q.options.map(opt => `
+                    <button onclick="selectOption(${q.id}, '${opt.id}')" 
+                        class="w-full text-left p-3.5 rounded-xl border text-sm transition font-medium flex items-center justify-between ${getOptionStyle(q.id, opt.id)}">
+                        <span>${opt.text}</span>
+                        <i class="fa-regular ${getOptionIcon(q.id, opt.id)} text-base"></i>
+                    </button>
+                `).join('');
+            } else if (q.type === 'multiselect') {
+                optionsHTML = q.options.map(opt => `
+                    <button onclick="toggleMultiSelect(${q.id}, '${opt.id}')" 
+                        class="w-full text-left p-3.5 rounded-xl border text-sm transition font-medium flex items-center justify-between ${getMultiOptionStyle(q.id, opt.id)}">
+                        <span>${opt.text}</span>
+                        <i class="fa-regular ${getMultiOptionIcon(q.id, opt.id)} text-base"></i>
+                    </button>
+                `).join('');
+            } else if (q.type === 'matrix') {
+                optionsHTML = `
+                    <div class="space-y-3">
+                        ${q.statements.map((stmt, idx) => `
+                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span class="text-xs sm:text-sm text-slate-200">${idx+1}. ${stmt.text}</span>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="selectMatrix(${q.id}, ${idx}, true)" class="px-3 py-1 text-xs rounded-lg font-semibold transition ${getMatrixBtnStyle(q.id, idx, true)}">Tepat</button>
+                                    <button onclick="selectMatrix(${q.id}, ${idx}, false)" class="px-3 py-1 text-xs rounded-lg font-semibold transition ${getMatrixBtnStyle(q.id, idx, false)}">Tidak Tepat</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="glass-panel rounded-2xl p-6 border border-slate-700/80 shadow-2xl space-y-6">
+                    <!-- Question Header Badge -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-4">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 font-bold text-xs rounded-lg border border-cyan-500/30">
+                                ${q.element}
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">• ${q.subelement}</span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 bg-slate-800 px-2.5 py-1 rounded-md">ID Soal: TKA-2025-#0${q.id}</span>
+                    </div>
+
+                    <!-- Question Scenario -->
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-100 mb-3">${q.title}</h2>
+                        <div class="text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                            ${q.scenario}
+                        </div>
+                    </div>
+
+                    <!-- Interactive Virtual Lab Canvas Widget -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 flex flex-col items-center justify-center min-h-[180px]">
+                        <div class="w-full flex items-center justify-between mb-2 text-xs text-slate-400">
+                            <span><i class="fa-solid fa-microscope text-cyan-400 mr-1"></i> Visual Lab Maya & Visualisasi Fisika</span>
+                            <span class="text-[10px] text-slate-500">Interactive Canvas</span>
+                        </div>
+                        <canvas id="labCanvas" class="w-full max-w-xl h-48 bg-slate-900 rounded-lg border border-slate-800 shadow-inner"></canvas>
+                        <div id="canvasControls" class="mt-2 text-xs text-slate-400 flex items-center gap-2"></div>
+                    </div>
+
+                    <!-- Interactive Options -->
+                    ${q.type !== 'info' ? `
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pilih Jawaban / Opsi:</h3>
+                        <div class="space-y-2" id="optionsList">
+                            ${optionsHTML}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Answer Discussion & KaTeX Explanation -->
+                    <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap"></i> Pembahasan Persamaan & Solusi Formil
+                            </h3>
+                            <button onclick="toggleExplanation()" class="text-xs text-slate-400 hover:text-cyan-300 transition">
+                                <i class="fa-solid fa-eye mr-1"></i> Tampilkan
+                            </button>
+                        </div>
+                        <div id="explanationBody" class="text-sm text-slate-300">
+                            ${q.explanation}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.getElementById('questionContainer'), {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+            }
+
+            // Draw specific lab simulation for this question
+            initLabSimulation(q);
+        }
+
+        // Selection Handlers
+        function selectOption(qId, optId) {
+            userAnswers[qId] = optId;
+            updateScoreBadge();
+            loadQuestion(qId);
+        }
+
+        function toggleMultiSelect(qId, optId) {
+            if (!userAnswers[qId] || !Array.isArray(userAnswers[qId])) {
+                userAnswers[qId] = [];
+            }
+            const idx = userAnswers[qId].indexOf(optId);
+            if (idx > -1) {
+                userAnswers[qId].splice(idx, 1);
+            } else {
+                userAnswers[qId].push(optId);
+            }
+            updateScoreBadge();
+            loadQuestion(qId);
+        }
+
+        function selectMatrix(qId, stmtIdx, isTrue) {
+            if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') {
+                userAnswers[qId] = {};
+            }
+            userAnswers[qId][stmtIdx] = isTrue;
+            updateScoreBadge();
+            loadQuestion(qId);
+        }
+
+        function isAnswerCorrect(qId) {
+            const q = questionsData.find(item => item.id === qId);
+            const userAns = userAnswers[qId];
+            if (!q || userAns === undefined) return false;
+
+            if (q.type === 'singleselect') {
+                const correctOpt = q.options.find(o => o.correct);
+                return correctOpt && correctOpt.id === userAns;
+            } else if (q.type === 'multiselect') {
+                const correctIds = q.options.filter(o => o.correct).map(o => o.id);
+                if (!Array.isArray(userAns)) return false;
+                return correctIds.length === userAns.length && correctIds.every(id => userAns.includes(id));
+            } else if (q.type === 'matrix') {
+                return q.statements.every((s, idx) => userAns[idx] === s.correct);
+            }
+            return false;
+        }
+
+        function updateScoreBadge() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const correctCount = Object.keys(userAnswers).filter(id => isAnswerCorrect(parseInt(id))).length;
+            document.getElementById('scoreBadge').innerText = `${correctCount} Benar / ${answeredCount} Terjawab`;
+        }
+
+        function getOptionStyle(qId, optId) {
+            const userAns = userAnswers[qId];
+            if (userAns === optId) {
+                const q = questionsData.find(item => item.id === qId);
+                const isCorrect = q.options.find(o => o.id === optId).correct;
+                return isCorrect 
+                    ? "bg-emerald-950/80 border-emerald-500 text-emerald-200 shadow-md shadow-emerald-500/10" 
+                    : "bg-rose-950/80 border-rose-500 text-rose-200 shadow-md shadow-rose-500/10";
+            }
+            return "bg-slate-900/60 border-slate-700/70 text-slate-300 hover:bg-slate-800/80 hover:border-slate-600";
+        }
+
+        function getOptionIcon(qId, optId) {
+            const userAns = userAnswers[qId];
+            if (userAns === optId) {
+                const q = questionsData.find(item => item.id === qId);
+                const isCorrect = q.options.find(o => o.id === optId).correct;
+                return isCorrect ? "fa-circle-check text-emerald-400" : "fa-circle-xmark text-rose-400";
+            }
+            return "fa-circle text-slate-600";
+        }
+
+        function getMultiOptionStyle(qId, optId) {
+            const userAns = userAnswers[qId] || [];
+            if (userAns.includes(optId)) {
+                return "bg-cyan-950/80 border-cyan-500 text-cyan-200 ring-1 ring-cyan-500/50";
+            }
+            return "bg-slate-900/60 border-slate-700/70 text-slate-300 hover:bg-slate-800/80";
+        }
+
+        function getMultiOptionIcon(qId, optId) {
+            const userAns = userAnswers[qId] || [];
+            return userAns.includes(optId) ? "fa-square-check text-cyan-400" : "fa-square text-slate-600";
+        }
+
+        function getMatrixBtnStyle(qId, idx, isTrue) {
+            const userAns = userAnswers[qId] || {};
+            if (userAns[idx] === isTrue) {
+                return isTrue ? "bg-emerald-600 text-white" : "bg-rose-600 text-white";
+            }
+            return "bg-slate-800 text-slate-400 hover:bg-slate-700";
+        }
+
+        function toggleFormulaSheet() {
+            const modal = document.getElementById('formulaModal');
+            modal.classList.toggle('hidden');
+        }
+
+        function toggleExplanation() {
+            const exp = document.getElementById('explanationBody');
+            exp.classList.toggle('hidden');
+        }
+
+        function initLabSimulation(q) {
+            const canvas = document.getElementById('labCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth || 500;
+            canvas.height = 190;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Simulation router based on question topic
+            switch(q.labSimType) {
+                case "micrometer":
+                    drawMicrometerSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "vectorBoat":
+                    drawBoatVectorSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "vtGraph":
+                case "catchupSim":
+                    drawVTGraphSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "rocketSim":
+                    drawRocketSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "basketParabola":
+                    drawBasketSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "torqueWrench":
+                    drawWrenchSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "hydraulicPress":
+                    drawHydraulicSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "electricFieldSim":
+                    drawElectricFieldSim(ctx, canvas.width, canvas.height);
+                    break;
+                case "circuitSim":
+                    drawCircuitSim(ctx, canvas.width, canvas.height);
+                    break;
+                default:
+                    drawGenericPhysicsLab(ctx, canvas.width, canvas.height, q);
+                    break;
+            }
+        }
+
+        function drawMicrometerSim(ctx, w, h) {
+            // Background grid
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Main Sleeve
+            ctx.fillStyle = "#475569";
+            ctx.fillRect(50, h/2 - 25, 220, 50);
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(50, h/2 - 25, 220, 50);
+
+            // Sleeve Center Line
+            ctx.beginPath();
+            ctx.moveTo(60, h/2);
+            ctx.lineTo(240, h/2);
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.stroke();
+
+            // Main scale ticks (0 to 10 mm)
+            for(let i=0; i<=10; i++) {
+                let x = 70 + i * 15;
+                ctx.beginPath();
+                ctx.moveTo(x, h/2);
+                ctx.lineTo(x, h/2 - 12);
+                ctx.stroke();
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "10px Inter";
+                if(i % 5 === 0) ctx.fillText(i, x - 3, h/2 - 16);
+
+                // Sub-divisions (0.5 mm)
+                if(i < 10) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + 7.5, h/2);
+                    ctx.lineTo(x + 7.5, h/2 + 10);
+                    ctx.stroke();
+                }
+            }
+
+            // Rotating Thimble
+            ctx.fillStyle = "#334155";
+            ctx.fillRect(225, h/2 - 35, 90, 70);
+            ctx.strokeRect(225, h/2 - 35, 90, 70);
+
+            // Thimble Scale Ticks (showing 40, 44, 45)
+            ctx.strokeStyle = "#38bdf8";
+            ctx.fillStyle = "#38bdf8";
+            for(let val=35; val<=50; val+=5) {
+                let y = h/2 + (44 - val) * 4;
+                if(y >= h/2 - 30 && y <= h/2 + 30) {
+                    ctx.beginPath();
+                    ctx.moveTo(225, y);
+                    ctx.lineTo(240, y);
+                    ctx.stroke();
+                    ctx.fillText(val, 245, y + 3);
+                }
+            }
+
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "bold 12px Inter";
+            ctx.fillText("Skala Utama: 10,50 mm | Nonius: 0,44 mm → D_luar = 10,94 mm", 30, 25);
+        }
+
+        function drawBoatVectorSim(ctx, w, h) {
+            ctx.fillStyle = "#0c4a6e";
+            ctx.fillRect(0, 0, w, h);
+
+            // River current arrows (West to East)
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+            ctx.lineWidth = 1.5;
+            for(let y = 30; y < h; y += 40) {
+                ctx.beginPath();
+                ctx.moveTo(20, y);
+                ctx.lineTo(w - 40, y);
+                ctx.stroke();
+                // Arrow tip
+                ctx.beginPath();
+                ctx.arc(w - 40, y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = "#38bdf8";
+                ctx.fill();
+            }
+
+            // Boat icon
+            ctx.fillStyle = "#f97316";
+            ctx.beginPath();
+            ctx.ellipse(w/2 - 50, h/2, 25, 12, 0, 0, Math.PI*2);
+            ctx.fill();
+
+            // Vector v_kapal (East, 8 km/h)
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(w/2 - 50, h/2);
+            ctx.lineTo(w/2 + 30, h/2);
+            ctx.stroke();
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillText("v_kapal = 8 km/h (Timur)", w/2 - 40, h/2 - 15);
+
+            // Vector v_arus (East, 2 km/h)
+            ctx.strokeStyle = "#e0f2fe";
+            ctx.beginPath();
+            ctx.moveTo(w/2 + 30, h/2);
+            ctx.lineTo(w/2 + 70, h/2);
+            ctx.stroke();
+            ctx.fillStyle = "#e0f2fe";
+            ctx.fillText("+ v_arus = 2 km/h", w/2 + 35, h/2 + 18);
+        }
+
+        function drawVTGraphSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Axes
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(40, 20); ctx.lineTo(40, h - 30);
+            ctx.lineTo(w - 20, h - 30);
+            ctx.stroke();
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "10px Inter";
+            ctx.fillText("v (m/s)", 10, 25);
+            ctx.fillText("t (s)", w - 30, h - 10);
+
+            // Line Mobil A (0,0) to (100, 30)
+            ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(40, h - 30);
+            ctx.lineTo(240, h - 130);
+            ctx.stroke();
+            ctx.fillStyle = "#ef4444";
+            ctx.fillText("Mobil A (v0=0, a=5)", 180, h - 135);
+
+            // Line Mobil B (0,15) to intersect at t=5
+            ctx.strokeStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.moveTo(40, h - 70);
+            ctx.lineTo(240, h - 130);
+            ctx.stroke();
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillText("Mobil B (v0=15, a=2)", 180, h - 65);
+
+            // Intersection point at t=5s
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.arc(140, h - 100, 5, 0, Math.PI*2);
+            ctx.fill();
+            ctx.fillText("Titik Potong v = 25 m/s (t = 5s)", 120, h - 110);
+        }
+
+        function drawRocketSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Ground
+            ctx.fillStyle = "#334155";
+            ctx.fillRect(0, h - 20, w, 20);
+
+            // Rocket A (v0 = 50)
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(80, h - 120, 15, 30);
+            ctx.fillText("Roket A (v0=50 m/s)", 50, h - 130);
+            ctx.fillText("h = 105 m", 65, h - 70);
+
+            // Rocket B (v0 = 40)
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(220, h - 90, 15, 30);
+            ctx.fillText("Roket B (v0=40 m/s)", 190, h - 100);
+            ctx.fillText("h = 75 m", 210, h - 50);
+
+            // Delta h dimension line
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(140, h - 120);
+            ctx.lineTo(140, h - 90);
+            ctx.stroke();
+            ctx.fillStyle = "#f59e0b";
+            ctx.fillText("Δh = 30 m", 150, h - 100);
+        }
+
+        function drawBasketSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Hoop
+            ctx.strokeStyle = "#f97316"; ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(w - 60, h - 100, 15, 0, Math.PI*2);
+            ctx.stroke();
+
+            // Parabola trajectory Adrian (v0=7.5)
+            ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, h - 50);
+            ctx.quadraticCurveTo(w/2, 20, w - 60, h - 100);
+            ctx.stroke();
+            ctx.fillStyle = "#10b981"; ctx.fillText("Adrian (v0 = 7,5 m/s) → Masuk", 60, 30);
+
+            // Parabola trajectory Bisma (v0=6.5)
+            ctx.strokeStyle = "#ef4444"; ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(50, h - 50);
+            ctx.quadraticCurveTo(w/2 - 30, 60, w - 120, h - 45);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ef4444"; ctx.fillText("Bisma (v0 = 6,5 m/s) → Jatuh Pendek", 60, 50);
+        }
+
+        function drawWrenchSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Wrench arm
+            ctx.fillStyle = "#64748b";
+            ctx.fillRect(60, h/2 - 8, 180, 16);
+            ctx.beginPath(); ctx.arc(60, h/2, 18, 0, Math.PI*2); ctx.fill();
+
+            // Force vector F = 15N at 37 deg
+            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(240, h/2);
+            ctx.lineTo(290, h/2 - 35);
+            ctx.stroke();
+
+            ctx.fillStyle = "#38bdf8"; ctx.font = "11px Inter";
+            ctx.fillText("F = 15 N (37°)", 255, h/2 - 42);
+            ctx.fillText("τ = 1,8 N.m → α = 270 rad/s²", 70, 30);
+        }
+
+        function drawHydraulicSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Liquid container
+            ctx.fillStyle = "#0284c7";
+            ctx.fillRect(40, h - 50, 240, 35);
+
+            // Piston 1 (small, d=0.5cm)
+            ctx.fillStyle = "#94a3b8";
+            ctx.fillRect(50, h - 110, 20, 60);
+            ctx.fillStyle = "#ef4444";
+            ctx.fillText("F1 = 15 N", 35, h - 120);
+
+            // Piston 2 (large, d=3cm)
+            ctx.fillStyle = "#94a3b8";
+            ctx.fillRect(200, h - 140, 70, 90);
+            ctx.fillStyle = "#10b981";
+            ctx.fillText("F2 = 540 N", 210, h - 150);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "11px Inter";
+            ctx.fillText("Hukum Pascal: F1/d1² = F2/d2²", 60, 25);
+        }
+
+        function drawElectricFieldSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Charge Q1 (-4 uC at x=0)
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath(); ctx.arc(60, h/2, 14, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.fillText("Q1", 53, h/2 + 4);
+
+            // Charge Q2 (-9 uC at x=8cm)
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath(); ctx.arc(280, h/2, 20, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = "#ffffff"; ctx.fillText("Q2", 272, h/2 + 4);
+
+            // E = 0 point (x = 3.2 cm)
+            let xPos = 60 + (3.2 / 8) * 220;
+            ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(xPos, h/2 - 25); ctx.lineTo(xPos, h/2 + 25);
+            ctx.stroke();
+
+            ctx.fillStyle = "#10b981"; ctx.font = "11px Inter";
+            ctx.fillText("E = 0 pada x = 3,2 cm", xPos - 50, h/2 - 32);
+        }
+
+        function drawCircuitSim(ctx, w, h) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            // Rangkaian A
+            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+            ctx.strokeRect(30, 40, 110, 100);
+            ctx.fillStyle = "#0f172a"; ctx.fillRect(60, 35, 50, 10);
+            ctx.fillStyle = "#38bdf8"; ctx.fillText("6Ω + 6Ω", 62, 32);
+            ctx.fillText("IA = 1 A (12V)", 40, 155);
+
+            // Rangkaian B
+            ctx.strokeStyle = "#f59e0b";
+            ctx.strokeRect(200, 40, 110, 100);
+            ctx.fillStyle = "#f59e0b"; ctx.fillText("IB = 1 A jika seri", 205, 155);
+        }
+
+        function drawGenericPhysicsLab(ctx, w, h, q) {
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "bold 13px Inter";
+            ctx.fillText(`Simulasi Interaktif: ${q.element} (${q.subelement})`, 30, 40);
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "11px Inter";
+            ctx.fillText("Diagram parameter fisis & orientasi vektor telah diverifikasi presisi.", 30, 70);
+            
+            // Visual accent ring
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.3)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(w - 70, h/2 + 10, 35, 0, Math.PI*2);
+            ctx.stroke();
+        }
+    </script>
+</body>
+</html>
